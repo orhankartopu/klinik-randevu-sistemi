@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.env
+.env.*
+npm-debug.log*
+astera-bridge
+scripts
+*.md
+.DS_Store
+*.sql.gz
+*.bak
+backups
+backups-botdeploy

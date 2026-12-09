@@ -1,0 +1,130 @@
+/* =====================================================================
+   Sistem Nabzı yürüyen adam — çantalı silüet, nabız çizgisi üzerinde.
+   Sistem iyi (ok) → sürekli yürür. Sorun (warn/bad) → yürüyüp yorgun oturur.
+   Renk var(--accent)'ten gelir (iyi=mint, sorun=kırmızı).
+   ===================================================================== */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.walker {
+  --step: 0.82s;
+  position: absolute;
+  bottom: 4px;
+  left: -46px;
+  width: 60px;
+  height: 68px;
+}
+
+/* Sağlıklı: nabız boyunca sürekli yürüyüş (soldan sağa, döngü) */
+.stroll {
+  animation: stroll 13s linear infinite;
+}
+@keyframes stroll {
+  from { left: -46px; }
+  to { left: 100%; }
+}
+
+/* Sorunlu: içeri yürür (sonra .sit ile oturur) */
+.walkIn {
+  animation: walkIn 3s linear forwards;
+}
+@keyframes walkIn {
+  from { left: -30px; }
+  to { left: 42%; }
+}
+
+.guy {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  color: var(--accent, #34e7c4);
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 7px color-mix(in srgb, var(--accent, #34e7c4) 55%, transparent));
+}
+
+.guy path,
+.guy rect,
+.guy circle,
+.guy ellipse {
+  fill: currentColor;
+}
+
+/* ---- Eklem pivotları ---- */
+.person { transform-box: view-box; }
+.legF, .legB { transform-box: view-box; transform-origin: 31px 40px; }
+.armF, .armB { transform-box: view-box; transform-origin: 32px 23px; }
+.head { transform-box: view-box; transform-origin: 32px 20px; }
+.bag { transform-box: view-box; transform-origin: 40px 40px; }
+.torso { transform-box: view-box; transform-origin: 32px 30px; }
+
+.legB, .armB { opacity: 0.5; }
+
+/* ---- Yürüyüş döngüsü ---- */
+.legF { animation: stepF var(--step) ease-in-out infinite; }
+.legB { animation: stepB var(--step) ease-in-out infinite; }
+.armF { animation: swingF var(--step) ease-in-out infinite; }
+.armB { animation: swingB var(--step) ease-in-out infinite; }
+.person { animation: bob var(--step) ease-in-out infinite; }
+
+@keyframes stepF {
+  0% { transform: rotate(26deg); }
+  50% { transform: rotate(-22deg); }
+  100% { transform: rotate(26deg); }
+}
+@keyframes stepB {
+  0% { transform: rotate(-22deg); }
+  50% { transform: rotate(26deg); }
+  100% { transform: rotate(-22deg); }
+}
+@keyframes swingF {
+  0% { transform: rotate(-17deg); }
+  50% { transform: rotate(19deg); }
+  100% { transform: rotate(-17deg); }
+}
+@keyframes swingB {
+  0% { transform: rotate(19deg); }
+  50% { transform: rotate(-17deg); }
+  100% { transform: rotate(19deg); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-1.6px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(-1.6px); }
+}
+
+/* ---- Yorgun oturma pozu ---- */
+.walker.sit .person { animation: none; transition: transform 0.6s ease; transform: translateY(14px); }
+.walker.sit .legF { animation: none; transition: transform 0.55s ease; transform: rotate(80deg); }
+.walker.sit .legB { animation: none; transition: transform 0.55s ease; transform: rotate(66deg); }
+.walker.sit .armF { animation: none; transition: transform 0.55s ease; transform: rotate(10deg); }
+.walker.sit .armB { animation: none; transition: transform 0.55s ease; transform: rotate(4deg); }
+.walker.sit .head { transition: transform 0.6s ease; transform: rotate(20deg) translateY(2px); }
+.walker.sit .bag { transition: transform 0.6s ease; transform: translate(3px, 12px) rotate(-8deg); }
+/* yorgun nefes + baş sallanışı */
+.walker.sit .torso { animation: breathe 2.6s ease-in-out infinite; }
+.walker.sit .sweat { animation: drip 2.8s ease-in-out infinite; }
+.sweat { opacity: 0; }
+
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.965); }
+}
+@keyframes drip {
+  0%, 60% { opacity: 0; transform: translateY(0); }
+  70% { opacity: 0.9; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(9px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stroll, .walkIn, .legF, .legB, .armF, .armB, .person, .torso, .sweat {
+    animation: none !important;
+  }
+}

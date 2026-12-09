@@ -1,0 +1,103 @@
+/* Sol menü — "Komuta Merkezi" temasıyla eşleşen koyu görünüm (void/mint/violet).
+   Sidebar zaten tüm roller için koyu olduğundan bu yalnız renk/doku
+   yenilemesidir; ışık temalı içerik alanlarını etkilemez. */
+
+.side {
+  --void: #060a12;
+  --stroke: rgba(255, 255, 255, .065);
+  --stroke-strong: rgba(255, 255, 255, .11);
+  --ink: #e9f1f9;
+  --ink-2: #7f93ab;
+  --ink-3: #54657c;
+  --mint: #34e7c4;
+  --mint-2: #13b89f;
+  --mint-ink: #03231d;
+  --violet: #9585ff;
+
+  /* Tailwind'in bg-sidebar/text-sidebar-fg/ring-sidebar gibi mevcut
+     yardımcı sınıfları (ör. UnreadBadge rozetinin halkası) bu yerel
+     override'ı otomatik alır - her kullanım tek tek değiştirilmedi. */
+  --color-sidebar: #0a121d;
+  --color-sidebar-hover: rgba(255, 255, 255, .04);
+  --color-sidebar-fg: #7f93ab;
+
+  background: linear-gradient(180deg, #0a121d, #070c15);
+  border-right: 1px solid var(--stroke);
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+}
+
+.brandMark {
+  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  background: linear-gradient(145deg, var(--mint), var(--mint-2));
+  box-shadow: 0 10px 26px -8px rgba(52, 231, 196, .6), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+.brandMark span { color: var(--mint-ink); }
+.brandTitle { color: var(--ink); font-family: var(--font-display), "Space Grotesk", sans-serif; }
+.brandSub { color: var(--ink-2); }
+
+.groupLabel {
+  color: var(--ink-3);
+  letter-spacing: .2em;
+  font-family: var(--font-mono-vitals), "JetBrains Mono", monospace;
+}
+
+.navItem {
+  color: var(--ink-2);
+  font-size: 13.5px;
+  transition: background .16s, color .16s;
+}
+.navItem:hover { background: rgba(255, 255, 255, .04); color: var(--ink); }
+
+.navItemActive {
+  color: var(--mint-ink);
+  background: linear-gradient(135deg, var(--mint), var(--mint-2));
+  box-shadow: 0 12px 26px -12px rgba(52, 231, 196, .7);
+  font-weight: 600;
+}
+
+.footer { color: var(--ink-3); border-top: 1px solid var(--stroke); }
+
+/* ---- Liquid Glass: sidebar kayan cam hap + kırılma ---- */
+.glassBg { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.glassBg::before, .glassBg::after { content:""; position:absolute; border-radius:50%; filter:blur(42px); opacity:.5; }
+.glassBg::before { width:210px; height:210px; left:-46px; top:54px; background:radial-gradient(circle, var(--mint), transparent 70%); }
+.glassBg::after  { width:230px; height:230px; right:-54px; bottom:120px; background:radial-gradient(circle, var(--violet), transparent 70%); }
+
+.glassPill {
+  position:absolute; top:0; left:0; z-index:1; width:0; height:0;
+  border-radius:12px; opacity:0; pointer-events:none;
+  background:linear-gradient(135deg, rgba(52,231,196,.18), rgba(149,133,255,.13));
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 10px 26px -12px rgba(52,231,196,.55), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -10px 20px -14px rgba(149,133,255,.6);
+  -webkit-backdrop-filter:blur(6px) url(#acGlassWarp);
+  backdrop-filter:blur(6px) url(#acGlassWarp);
+  transition:transform .46s cubic-bezier(.34,1.4,.5,1), width .46s cubic-bezier(.34,1.4,.5,1), height .46s cubic-bezier(.34,1.4,.5,1), opacity .3s ease;
+  will-change:transform, width, height;
+}
+.navItemGlassActive { color:var(--ink); font-weight:600; transition:color .16s; }
+.navItemGlassActive:hover { color:#fff; }
+@media (prefers-reduced-motion: reduce) { .glassPill { transition:opacity .2s ease; } }
+
+/* --- refined liquid glass (v2): temiz cam + renkli zemin + specular --- */
+.glassBg { opacity: 1; }
+.glassBg::before {
+  width: 250px; height: 250px; left: -46px; top: 6px;
+  background: radial-gradient(circle, rgba(52,231,196,.58), transparent 66%);
+  filter: blur(46px); opacity: .72;
+}
+.glassBg::after {
+  width: 270px; height: 270px; right: -70px; bottom: 60px;
+  background: radial-gradient(circle, rgba(149,133,255,.58), transparent 66%);
+  filter: blur(46px); opacity: .72;
+}
+.glassPill {
+  background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.045));
+  border: 1px solid rgba(255,255,255,.20);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.48),
+    inset 0 -1px 0 rgba(0,0,0,.18),
+    0 12px 26px -14px rgba(0,0,0,.75),
+    0 0 26px -6px rgba(52,231,196,.35);
+  -webkit-backdrop-filter: blur(7px) saturate(1.5) url(#acGlassWarp);
+  backdrop-filter: blur(7px) saturate(1.5) url(#acGlassWarp);
+}

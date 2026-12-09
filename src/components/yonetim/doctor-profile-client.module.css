@@ -1,0 +1,93 @@
+/* Doktor Çalışma Profili — "Komuta Merkezi" teması (void/mint/violet), Lab/Beta. */
+.root {
+  --void: #060a12; --panel: #0d1622; --panel-2: #101b2a;
+  --stroke: rgba(255,255,255,.065); --stroke-strong: rgba(255,255,255,.11);
+  --ink: #e9f1f9; --ink-2: #bccadb; --muted: #7f93ab; --faint: #54657c;
+  --mint: #34e7c4; --mint-2: #13b89f; --pulse: #ff3a57; --amber: #ffb84d; --violet: #9585ff; --ok: #38e0a0;
+  --r: 18px;
+  --font-d: var(--font-display), "Space Grotesk", sans-serif;
+  --font-m: var(--font-mono-vitals), "JetBrains Mono", monospace;
+  position: relative; isolation: isolate; margin: -1.5rem -1rem; padding: 22px 16px 28px;
+  color: var(--ink); line-height: 1.5; min-height: calc(100vh - 4rem);
+  display: flex; flex-direction: column; gap: 20px;
+}
+@media (min-width:1024px){ .root{ margin:-1.5rem -2rem; padding:22px 32px 32px; } }
+.root::before { content:""; position:absolute; inset:0; z-index:-2; background:var(--void); }
+.atmos { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+.atmos::before { content:""; position:absolute; inset:-20%;
+  background:
+    radial-gradient(680px 460px at 84% -6%, rgba(149,133,255,.13), transparent 60%),
+    radial-gradient(720px 520px at 4% 6%, rgba(52,231,196,.10), transparent 60%),
+    radial-gradient(900px 700px at 62% 120%, rgba(255,58,87,.06), transparent 60%);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate3d(0,-14px,0) scale(1.03); } }
+
+.pageHead { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+.eyebrow { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-m); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--violet); }
+.betaTag { font-family:var(--font-m); font-size:10px; letter-spacing:.12em; padding:2px 7px; border-radius:999px; background:rgba(149,133,255,.14); color:var(--violet); border:1px solid rgba(149,133,255,.3); }
+.pageHead h1 { font-family:var(--font-d); font-size:32px; font-weight:700; letter-spacing:-.02em; margin:10px 0 4px; }
+.pageSub { color:var(--muted); font-size:13.5px; max-width:660px; margin:0; }
+.genAt { font-family:var(--font-m); font-size:11px; color:var(--faint); white-space:nowrap; }
+
+/* doctor selector */
+.docBar { display:flex; gap:10px; flex-wrap:wrap; }
+.docChip { display:flex; flex-direction:column; gap:2px; text-align:left; padding:12px 16px; border-radius:14px;
+  background:var(--panel); border:1px solid var(--stroke); cursor:pointer; transition:.16s; min-width:150px; }
+.docChip:hover { border-color:var(--stroke-strong); }
+.docChip.on { border-color:var(--mint); background:linear-gradient(180deg, rgba(52,231,196,.08), var(--panel)); }
+.docName { font-weight:650; font-size:14px; color:var(--ink); }
+.docMeta { font-family:var(--font-m); font-size:11px; color:var(--muted); }
+.docChip.on .docMeta { color:var(--mint); }
+
+/* kpi grid */
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+@media (max-width:1180px){ .kpis{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .kpis{ grid-template-columns:1fr 1fr; } }
+.kpi { position:relative; overflow:hidden; padding:16px 18px; border-radius:var(--r); background:var(--panel); border:1px solid var(--stroke); }
+.kpi .accent { position:absolute; left:0; top:0; bottom:0; width:3px; }
+.kpiLbl { font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+.kpiVal { font-family:var(--font-d); font-size:28px; font-weight:700; margin-top:4px; }
+.kpiHint { font-family:var(--font-m); font-size:11px; color:var(--faint); margin-top:2px; }
+.trend { display:inline-flex; align-items:center; gap:3px; font-family:var(--font-m); font-size:11px; padding:1px 6px; border-radius:999px; margin-left:6px; }
+.up { background:rgba(56,224,160,.14); color:var(--ok); }
+.down { background:rgba(255,58,87,.14); color:var(--pulse); }
+.flat { background:rgba(255,255,255,.06); color:var(--muted); }
+
+/* panels */
+.grid2 { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; }
+@media (max-width:960px){ .grid2{ grid-template-columns:1fr; } }
+.panel { padding:18px 20px; border-radius:var(--r); background:var(--panel); border:1px solid var(--stroke); }
+.panelHead { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:650; color:var(--ink-2); margin-bottom:14px; }
+.panelHead svg { color:var(--mint); }
+
+/* bar rows */
+.bars { display:flex; flex-direction:column; gap:8px; }
+.barRow { display:grid; grid-template-columns:52px 1fr 44px; align-items:center; gap:10px; }
+.barLbl { font-family:var(--font-m); font-size:12px; color:var(--muted); }
+.barTrack { height:9px; border-radius:999px; background:rgba(255,255,255,.05); overflow:hidden; }
+.barFill { height:100%; border-radius:999px; background:linear-gradient(90deg, var(--mint-2), var(--mint)); }
+.barFill.peak { background:linear-gradient(90deg, var(--amber), #ffd98a); }
+.barVal { font-family:var(--font-m); font-size:12px; color:var(--ink-2); text-align:right; }
+
+/* hour chart */
+.hourChart { display:flex; align-items:flex-end; gap:3px; height:120px; padding-top:6px; }
+.hourBar { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; height:100%; justify-content:flex-end; }
+.hourBar .stem { width:100%; border-radius:4px 4px 0 0; background:linear-gradient(180deg, var(--mint), var(--mint-2)); min-height:2px; transition:.2s; }
+.hourBar.peak .stem { background:linear-gradient(180deg, #ffd98a, var(--amber)); }
+.hourBar .hx { font-family:var(--font-m); font-size:9px; color:var(--faint); }
+
+/* type chips */
+.typeRow { display:flex; gap:10px; flex-wrap:wrap; }
+.typeChip { padding:10px 14px; border-radius:12px; background:var(--panel-2); border:1px solid var(--stroke); }
+.typeChip .tv { font-family:var(--font-d); font-size:20px; font-weight:700; }
+.typeChip .tl { font-size:11px; color:var(--muted); }
+
+/* trend sparkline */
+.spark { width:100%; height:56px; display:block; }
+
+/* honesty note */
+.note { padding:14px 18px; border-radius:14px; background:rgba(255,184,77,.06); border:1px solid rgba(255,184,77,.22); }
+.noteHead { display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:650; color:var(--amber); margin-bottom:6px; }
+.note ul { margin:0; padding-left:18px; }
+.note li { font-size:12.5px; color:var(--ink-2); margin:2px 0; }

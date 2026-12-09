@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ac-randevu-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: acrandevu
+      POSTGRES_PASSWORD: acrandevu
+      POSTGRES_DB: acrandevu
+    ports:
+      - "5438:5432"
+    volumes:
+      - ac_randevu_pgdata:/var/lib/postgresql/data
+
+volumes:
+  ac_randevu_pgdata:

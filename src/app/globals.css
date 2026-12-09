@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eeecfd;
+  --color-brand-100: #dcd8fb;
+  --color-brand-200: #b9b1f7;
+  --color-brand-300: #968af3;
+  --color-brand-400: #8072ef;
+  --color-brand-500: #6d5ce7;
+  --color-brand-600: #5b4bd6;
+  --color-brand-700: #4a3cb5;
+  --color-brand-800: #3a3090;
+  --color-brand-900: #2f2873;
+
+  --color-sidebar: #1f2437;
+  --color-sidebar-hover: #2a3050;
+  --color-sidebar-fg: #9aa0bd;
+  --color-sidebar-active: #ffffff;
+
+  --color-teal-brand: #26c6a5;
+  --color-canvas: #f4f5fb;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  --background: #f4f5fb;
+  --foreground: #2f3349;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* İnce, modern kaydırma çubuğu */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd0e0;
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a9b0c8;
+  background-clip: content-box;
+}
+
+/* ===================================================================== */
+/*  SÜPER ADMIN — GECE MODU (scoped reskin)                              */
+/*  Uygulama açık temada; superadmin panelinde [data-theme="dark"] ile   */
+/*  ana yüzey/metin/kenar renkleri koyuya çevrilir. Markalı renkler       */
+/*  (brand/emerald/rose/amber...) korunur ki koyu zeminde canlı dursun.  */
+/* ===================================================================== */
+[data-theme="dark"] {
+  background: #0e1220;
+  color: #e6e9f2;
+  min-height: 100vh;
+}
+/* data-theme <html>'e (ThemeSetter) konunca body + kaydırma çubuğu da koyu */
+[data-theme="dark"] body { background: #0e1220 !important; color: #e6e9f2; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #39415e; background-clip: content-box; }
+
+/* Yüzeyler */
+[data-theme="dark"] .bg-white { background-color: #171d30 !important; }
+/* yarı-saydam beyazlar (topbar bg-white/80 vб.) */
+[data-theme="dark"] .bg-white\/80,
+[data-theme="dark"] .bg-white\/70,
+[data-theme="dark"] .bg-white\/90,
+[data-theme="dark"] .bg-white\/95,
+[data-theme="dark"] .bg-white\/60,
+[data-theme="dark"] .bg-white\/50 { background-color: rgba(20, 26, 44, 0.92) !important; }
+[data-theme="dark"] .bg-slate-50,
+[data-theme="dark"] .bg-slate-50\/40,
+[data-theme="dark"] .bg-slate-50\/50,
+[data-theme="dark"] .bg-slate-50\/60,
+[data-theme="dark"] .bg-slate-50\/70,
+[data-theme="dark"] .odd\:bg-slate-50\/60:nth-child(odd),
+[data-theme="dark"] .hover\:bg-slate-50:hover,
+[data-theme="dark"] .hover\:bg-slate-50\/70:hover { background-color: #1c2338 !important; }
+[data-theme="dark"] .bg-slate-100,
+[data-theme="dark"] .bg-slate-100\/70,
+[data-theme="dark"] .hover\:bg-slate-100:hover { background-color: #252d46 !important; }
+[data-theme="dark"] .bg-canvas { background-color: #0e1220 !important; }
+/* Renkli -50 yıkamalar (amber uyarı / brand vurgu): nötr slate metinle */
+/* birleşince açık-üstü-açık okunmazlığı önler; rozetlerdeki renkli metin */
+/* (amber-700/brand-700 vb.) zaten dokunulmuyor, koyu zeminde daha net okunur. */
+[data-theme="dark"] .bg-amber-50,
+[data-theme="dark"] .bg-amber-50\/40,
+[data-theme="dark"] .bg-amber-50\/50,
+[data-theme="dark"] .bg-amber-50\/60,
+[data-theme="dark"] .bg-amber-50\/70,
+[data-theme="dark"] .bg-amber-50\/80,
+[data-theme="dark"] .hover\:bg-amber-50:hover,
+[data-theme="dark"] .hover\:bg-amber-100:hover { background-color: #451a03 !important; }
+[data-theme="dark"] .bg-brand-50,
+[data-theme="dark"] .bg-brand-50\/40,
+[data-theme="dark"] .bg-brand-50\/50,
+[data-theme="dark"] .bg-brand-50\/60,
+[data-theme="dark"] .bg-brand-50\/70,
+[data-theme="dark"] .hover\:bg-brand-50:hover,
+[data-theme="dark"] .hover\:bg-brand-100:hover { background-color: #1c1642 !important; }
+
+/* Metin */
+[data-theme="dark"] .text-slate-900,
+[data-theme="dark"] .text-slate-800,
+[data-theme="dark"] .text-slate-700 { color: #e8ebf4 !important; }
+[data-theme="dark"] .text-slate-600,
+[data-theme="dark"] .text-slate-500 { color: #aab2c8 !important; }
+[data-theme="dark"] .text-slate-400,
+[data-theme="dark"] .text-slate-300 { color: #7f89a3 !important; }
+
+/* Kenarlıklar / ring */
+[data-theme="dark"] .border-slate-100,
+[data-theme="dark"] .border-slate-200,
+[data-theme="dark"] .border-slate-200\/70,
+[data-theme="dark"] .border-slate-100\/70,
+[data-theme="dark"] .divide-slate-100 > * + * { border-color: #2b3350 !important; }
+[data-theme="dark"] .ring-slate-200,
+[data-theme="dark"] .ring-slate-200\/70,
+[data-theme="dark"] .ring-slate-100 { --tw-ring-color: #2b3350 !important; }
+
+/* .card sınıfı @apply bg-white/ring-slate-200 ile derlenir; element'te bg-white CLASS'ı
+   bulunmadığından [data-theme="dark"] .bg-white override'ı ona ulaşmaz ve kart gece
+   modunda beyaz kalır (online görüşme kartları böyle bozuluyordu). Doğrudan koyulaştır. */
+[data-theme="dark"] .card { background-color: #171d30; --tw-ring-color: #2b3350; }
+/* .card içindeki açık gri yüzeyler (toggle/çip vb.) de uyumlu olsun. */
+[data-theme="dark"] .bg-slate-200,
+[data-theme="dark"] .hover\:bg-slate-200:hover { background-color: #2b3350 !important; }
+
+/* Form alanları */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select,
+[data-theme="dark"] [role="combobox"] {
+  background-color: #1c2338 !important;
+  color: #e8ebf4 !important;
+  border-color: #2b3350 !important;
+}
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder { color: #6b7590 !important; }
+
+/* Radix popover/dialog/dropdown içerikleri (portal — data-theme dışında kalır) */
+[data-theme="dark"] ~ * [data-radix-popper-content-wrapper] { color-scheme: dark; }
+
+@layer utilities {
+  .card {
+    @apply rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Sistem Durumu (superadmin dashboard) - "şaşalı" animasyon seti */
+@keyframes dash-in {
+  0% { opacity: 0; transform: translateY(24px) scale(0.96); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-dash-in {
+  opacity: 0;
+  animation: dash-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Ikon kutulari - surekli, hafif "nefes alma" (varsayilan marka rengi) */
+@keyframes icon-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(109, 92, 231, 0.35); transform: scale(1); }
+  50% { box-shadow: 0 0 0 7px rgba(109, 92, 231, 0); transform: scale(1.06); }
+}
+.animate-icon-breathe {
+  animation: icon-breathe 3.2s ease-in-out infinite;
+}
+[data-theme="dark"] .animate-icon-breathe {
+  animation-name: icon-breathe-dark;
+}
+@keyframes icon-breathe-dark {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(150, 138, 243, 0.5); transform: scale(1); }
+  50% { box-shadow: 0 0 0 8px rgba(150, 138, 243, 0); transform: scale(1.06); }
+}
+
+@keyframes glow-emerald {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55), 0 0 18px 2px rgba(16, 185, 129, 0.35); }
+  50% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0), 0 0 26px 6px rgba(16, 185, 129, 0.55); }
+}
+.animate-glow-emerald {
+  animation: glow-emerald 2.2s ease-in-out infinite;
+}
+@keyframes glow-rose {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65), 0 0 20px 3px rgba(244, 63, 94, 0.45); }
+  50% { box-shadow: 0 0 0 11px rgba(244, 63, 94, 0), 0 0 30px 8px rgba(244, 63, 94, 0.65); }
+}
+.animate-glow-rose {
+  animation: glow-rose 1.3s ease-in-out infinite;
+}
+@keyframes shake-once {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.animate-shake-once {
+  animation: shake-once 0.5s ease-in-out 1;
+}
+.animate-glow-rose-shake {
+  animation: glow-rose 1.3s ease-in-out infinite, shake-once 0.5s ease-in-out 1;
+}
+
+/* Baslik altinda hareketli aksan cizgisi (surekli sagdan sola akan parlaklik) */
+@keyframes accent-sweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.animate-accent-sweep {
+  background-image: linear-gradient(90deg, transparent, rgba(109, 92, 231, 0.9), rgba(38, 198, 165, 0.9), transparent);
+  background-size: 200% 100%;
+  animation: accent-sweep 3.5s linear infinite;
+}
+
+/* Sayi kartlarinin PipeCard/durum halkalarina hafif surekli titresim (yalniz "bad") */
+@keyframes ring-pulse-strong {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.5); }
+  50% { box-shadow: 0 0 0 5px rgba(244, 63, 94, 0); }
+}
+.animate-ring-pulse-strong {
+  animation: ring-pulse-strong 1.6s ease-in-out infinite;
+}
+/*
+ * DIKKAT: bir elementte iki ayri sinif "animation" (shorthand) ozelligini
+ * ayarlarsa, CSS'te bunlar BIRLESMEZ - kaskadda sonra gelen once gelen'i
+ * TAMAMEN EZER. animate-dash-in + animate-ring-pulse-strong birlikte
+ * kullanilinca giris animasyonu hic calismiyor, opacity:0'da kaliyordu.
+ * Bu yuzden "giris + surekli nabiz" ihtiyaci olan yerler icin TEK bir
+ * sinifta iki keyframe'i virgulle birlikte tanimliyoruz.
+ */
+.animate-dash-in-then-pulse {
+  opacity: 0;
+  animation:
+    dash-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    ring-pulse-strong 1.6s ease-in-out 0.75s infinite;
+}
+
+/* Tam ekran karsilama sahnesi (WelcomeToast) */
+@keyframes blob-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, 30px) scale(1.15); }
+}
+.animate-blob-drift {
+  animation: blob-drift 9s ease-in-out infinite;
+}
+@keyframes blob-drift-rev {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-35px, -25px) scale(1.1); }
+}
+.animate-blob-drift-rev {
+  animation: blob-drift-rev 11s ease-in-out infinite;
+}
+@keyframes splash-fade-up {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-splash-fade-1 { opacity: 0; animation: splash-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards; }
+.animate-splash-fade-2 { opacity: 0; animation: splash-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; }
+.animate-splash-fade-3 { opacity: 0; animation: splash-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards; }
+.animate-splash-fade-4 { opacity: 0; animation: splash-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards; }
+@keyframes splash-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.94); }
+}
+.animate-splash-out {
+  animation: splash-out 0.45s ease-in forwards;
+}
+
+/* EKG (kalp atisi) hattinin surekli sagdan sola akmasi - iki kopya, kesintisiz dongu */
+@keyframes ecg-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-ecg-scroll {
+  animation: ecg-scroll 2.8s linear infinite;
+}
+
+/* Saglik rozetinin etrafinda donen parlak isik yayi - "canli tarama" hissi */
+@keyframes ring-rotate {
+  to { transform: rotate(360deg); }
+}
+.animate-ring-rotate {
+  animation: ring-rotate 2.4s linear infinite;
+}
+
+/* Arka planda yuzen parcaciklar - hafif surukleme + parlaklik nabzi */
+@keyframes particle-drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.12; }
+  50% { transform: translate(14px, -22px); opacity: 0.5; }
+}
+.animate-particle-drift {
+  animation: particle-drift 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dash-in, .animate-glow-emerald, .animate-glow-rose, .animate-shake-once, .animate-glow-rose-shake,
+  .animate-icon-breathe, .animate-accent-sweep, .animate-ring-pulse-strong, .animate-dash-in-then-pulse,
+  .animate-blob-drift, .animate-blob-drift-rev, .animate-splash-fade-1, .animate-splash-fade-2,
+  .animate-splash-fade-3, .animate-splash-fade-4, .animate-splash-out,
+  .animate-ecg-scroll, .animate-ring-rotate, .animate-particle-drift {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+@keyframes dikkat-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(0.9); }
+}
+.dikkat-blink { animation: dikkat-blink 0.9s ease-in-out infinite; }

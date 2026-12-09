@@ -1,0 +1,51 @@
+services:
+  db-randevu:
+    image: postgres:16-alpine
+    container_name: db-randevu
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: acrandevu
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: acrandevu
+    volumes:
+      - randevu_pgdata:/var/lib/postgresql/data
+    networks: [web]
+
+  randevu-app:
+    build: .
+    container_name: randevu-app
+    restart: unless-stopped
+    env_file: .env.prod
+    environment:
+      RECORDINGS_DIR: /app/recordings
+      BACKUP_DIR: /backups
+    depends_on: [db-randevu]
+    volumes:
+      - randevu_recordings:/app/recordings
+      - /opt/backups:/backups:ro
+    networks: [web]
+
+  ntfy:
+    image: binwiederhier/ntfy
+    container_name: ntfy-randevu
+    restart: unless-stopped
+    command: serve
+    environment:
+      NTFY_BASE_URL: "https://panel.example.com:8443"
+      NTFY_CACHE_FILE: /var/lib/ntfy/cache.db
+      NTFY_BEHIND_PROXY: "true"
+      NTFY_ENABLE_LOGIN: "false"
+      NTFY_ATTACHMENT_CACHE_DIR: /var/lib/ntfy/attachments
+    volumes:
+      - ntfy_cache:/var/lib/ntfy
+    networks: [web]
+
+networks:
+  web:
+    external: true
+    name: avrupacerrahi-prod_internal
+
+volumes:
+  randevu_pgdata:
+  randevu_recordings:
+  ntfy_cache:
